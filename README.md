@@ -1,6 +1,6 @@
 # InbuiltMemory
 
-Reusable **Cursor / VS Code** utility that captures AI coding thread context and builds **Graphify-compatible** knowledge graphs for visualization and future enhancement passes.
+Helping utility for **Cursor** and **Visual Studio Code** that captures AI coding thread context and builds **Graphify-compatible** knowledge graphs for visualization and future enhancement passes.
 
 ## What it captures
 
