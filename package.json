@@ -1,0 +1,29 @@
+{
+  "name": "inbuilt-memory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable Cursor/VS Code utility that captures AI thread context into Graphify-backed knowledge graphs",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "node scripts/e2e-test.mjs",
+    "dev:web": "npm run dev -w @inbuilt-memory/web",
+    "dev:api": "npm run dev -w @inbuilt-memory/api",
+    "build:extensions": "npm run build -w @inbuilt-memory/extension-shared && npm run build -w @inbuilt-memory/vscode-extension && npm run build -w @inbuilt-memory/cursor-extension && node scripts/bundle-for-extensions.mjs",
+    "package:ext": "npm run package -w @inbuilt-memory/vscode-extension",
+    "package:cursor": "npm run package -w @inbuilt-memory/cursor-extension",
+    "package:extensions": "npm run build:extensions && node scripts/package-vsix.mjs",
+    "package:vsix": "node scripts/package-vsix.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "overrides": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+---
+description: InbuiltMemory auto-captures this thread into a knowledge graph
+alwaysApply: true
+---
+
+# InbuiltMemory context capture
+
+**Enabled by default** in this workspace. Each new Cursor chat is tracked automatically via Cursor hooks and the InbuiltMemory extension.
+
+**Auto-captured:** user prompts, assistant responses, file attachments, file edits, and tool writes.
+
+**Optional tags** in your prompt (one per line) for extra context types:
+
+- `#decision: …` — architectural decisions
+- `#constraint: …` — hard requirements
+- `#enhancement: …` — follow-up requests
+- `#accepted: …` — changes you accepted
+- `#rejected: …` — changes you declined
+- `#issue: …` — known bugs
+- `#future: …` — planned improvements
+
+**Dashboard:** http://127.0.0.1:9477/dashboard
+
+**Script versioning (on by default):** Each generated/edited script is snapshotted as `{name}_{YYYY-MM-DDTHH-MM-SS}_v{N}.ext` under `.inbuilt-memory/versions/{thread_id}/`. Restore one file or a full version:
+
+```bash
+.venv/bin/inbuilt-memory -w . versions list THREAD_ID
+.venv/bin/inbuilt-memory -w . versions restore THREAD_ID 2026-05-17T14-30-45_v3
+.venv/bin/inbuilt-memory -w . versions restore THREAD_ID 2026-05-17T14-30-45_v3 --file src/app.py
+```
+
+**Copy context for next thread:** Command Palette → `InbuiltMemory: Copy Enhancement Prompt`

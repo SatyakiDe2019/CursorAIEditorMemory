@@ -1,0 +1,117 @@
+{
+  "name": "inbuilt-memory-cursor",
+  "displayName": "InbuiltMemory — AI Thread Context (Cursor)",
+  "description": "Capture Cursor AI thread context into Graphify-backed knowledge graphs with auto hooks",
+  "version": "1.0.0",
+  "publisher": "inbuilt-memory",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other", "Machine Learning"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "inbuiltMemory.init",
+        "title": "InbuiltMemory: Initialize Workspace"
+      },
+      {
+        "command": "inbuiltMemory.capturePrompt",
+        "title": "InbuiltMemory: Capture User Prompt"
+      },
+      {
+        "command": "inbuiltMemory.captureResponse",
+        "title": "InbuiltMemory: Capture Assistant Response"
+      },
+      {
+        "command": "inbuiltMemory.captureSelection",
+        "title": "InbuiltMemory: Capture Selection As..."
+      },
+      {
+        "command": "inbuiltMemory.openDashboard",
+        "title": "InbuiltMemory: Open Context Dashboard"
+      },
+      {
+        "command": "inbuiltMemory.copyEnhancementPrompt",
+        "title": "InbuiltMemory: Copy Enhancement Prompt"
+      },
+      {
+        "command": "inbuiltMemory.buildGraph",
+        "title": "InbuiltMemory: Build Knowledge Graph"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "inbuiltMemory.captureSelection",
+          "group": "inbuiltMemory@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "InbuiltMemory",
+      "properties": {
+        "inbuiltMemory.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable InbuiltMemory context capture (default: on)"
+        },
+        "inbuiltMemory.autoInit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Initialize .inbuilt-memory when the workspace opens"
+        },
+        "inbuiltMemory.autoInstallHooks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Install Cursor user hooks on activation if missing"
+        },
+        "inbuiltMemory.autoStartApi": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ensure the Python API and dashboard bridge are running"
+        },
+        "inbuiltMemory.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Python executable used to create the extension virtualenv"
+        },
+        "inbuiltMemory.apiPort": {
+          "type": "number",
+          "default": 9477,
+          "description": "Python API port"
+        },
+        "inbuiltMemory.nodeApiPort": {
+          "type": "number",
+          "default": 9478,
+          "description": "Node dashboard bridge port (full React UI)"
+        },
+        "inbuiltMemory.autoCapture": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-capture file saves as code_generated events"
+        },
+        "inbuiltMemory.versionScripts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save date-time versioned snapshots of generated/edited scripts (enabled by default)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@inbuilt-memory/extension-shared": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.4"
+  }
+}

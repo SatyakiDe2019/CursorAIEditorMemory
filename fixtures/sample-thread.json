@@ -1,0 +1,84 @@
+{
+  "thread_id": "e2e-sample-thread",
+  "workspace_path": "/tmp/sample",
+  "title": "E2E Sample — Auth Plugin",
+  "events": [
+    {
+      "id": "e1",
+      "kind": "user_prompt",
+      "content": "Create a reusable Cursor utility plugin for thread context capture",
+      "timestamp": "2026-05-16T00:00:00Z",
+      "metadata": {}
+    },
+    {
+      "id": "e2",
+      "kind": "assistant_response",
+      "content": "I'll build a Python Graphify backend with React visualization and VS Code extension.",
+      "timestamp": "2026-05-16T00:01:00Z",
+      "metadata": {}
+    },
+    {
+      "id": "e3",
+      "kind": "file_uploaded",
+      "content": "package.json",
+      "timestamp": "2026-05-16T00:02:00Z",
+      "metadata": { "path": "package.json" }
+    },
+    {
+      "id": "e4",
+      "kind": "code_generated",
+      "content": "export function captureContext() { ... }",
+      "timestamp": "2026-05-16T00:03:00Z",
+      "metadata": { "language": "typescript" }
+    },
+    {
+      "id": "e5",
+      "kind": "decision",
+      "content": "Use Graphify-compatible graph.json format for interoperability",
+      "timestamp": "2026-05-16T00:04:00Z",
+      "metadata": {}
+    },
+    {
+      "id": "e6",
+      "kind": "constraint",
+      "content": "Must work in Cursor, VS Code, and other editors via standard extension API",
+      "timestamp": "2026-05-16T00:05:00Z",
+      "metadata": {}
+    },
+    {
+      "id": "e7",
+      "kind": "enhancement_request",
+      "content": "Add live graph refresh when new events are captured",
+      "timestamp": "2026-05-16T00:06:00Z",
+      "metadata": {}
+    },
+    {
+      "id": "e8",
+      "kind": "accepted_change",
+      "content": "Accepted: NetworkX node-link export",
+      "timestamp": "2026-05-16T00:07:00Z",
+      "metadata": {}
+    },
+    {
+      "id": "e9",
+      "kind": "rejected_change",
+      "content": "Rejected: MongoDB-only storage",
+      "timestamp": "2026-05-16T00:08:00Z",
+      "metadata": {}
+    },
+    {
+      "id": "e10",
+      "kind": "known_issue",
+      "content": "Graphify LLM extract requires API key when --graphify flag used",
+      "timestamp": "2026-05-16T00:09:00Z",
+      "metadata": {}
+    },
+    {
+      "id": "e11",
+      "kind": "future_improvement",
+      "content": "Auto-ingest from Cursor agent transcripts folder",
+      "timestamp": "2026-05-16T00:10:00Z",
+      "metadata": {}
+    }
+  ]
+}

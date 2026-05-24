@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "hooks": {
+    "workspaceOpen": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/capture.sh"
+      }
+    ],
+    "sessionStart": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/capture.sh"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/capture.sh"
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/capture.sh"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/capture.sh"
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/capture.sh"
+      }
+    ],
+    "sessionEnd": [
+      {
+        "type": "command",
+        "command": ".cursor/hooks/capture.sh"
+      }
+    ]
+  }
+}

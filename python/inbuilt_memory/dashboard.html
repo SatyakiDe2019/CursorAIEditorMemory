@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>InbuiltMemory</title>
+<style>
+body{font-family:system-ui;background:#0f172a;color:#e2e8f0;margin:0;padding:1rem}
+select,button{margin:0.25rem;padding:0.4rem;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;cursor:pointer}
+.tab.active{background:#4f46e5;color:#fff}
+.panel{display:none}.panel.active{display:block}
+.node{padding:0.5rem;margin:0.25rem;background:#1e293b;border-radius:6px;font-size:0.85rem}
+pre{background:#020617;padding:1rem;border-radius:8px;overflow:auto;font-size:0.72rem;white-space:pre-wrap}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;max-height:60vh;overflow:auto}
+.diff pre{max-height:none;margin:0}
+.dl-diff{background:#422006}.dl-add{background:#052e16}.dl-del{background:#450a0a}
+.version-item{display:block;width:100%;text-align:left;margin:.25rem 0;padding:.4rem;background:#1e293b;border:1px solid #334155;border-radius:6px;color:#e2e8f0}
+</style>
+</head>
+<body>
+<h1>InbuiltMemory</h1>
+<select id="threads"></select>
+<button type="button" onclick="loadAll()">Refresh</button>
+<button type="button" class="tab active" data-tab="graph">Graph</button>
+<button type="button" class="tab" data-tab="versions">Versions</button>
+<div id="graph-panel" class="panel active">
+  <div id="summary"></div>
+  <div id="graph"></div>
+  <h2>Enhancement prompt</h2>
+  <pre id="prompt"></pre>
+</div>
+<div id="versions-panel" class="panel">
+  <div style="display:grid;grid-template-columns:240px 1fr;gap:1rem">
+    <div><h3>Versions</h3><div id="ver-list"></div></div>
+    <div>
+      <label>Version A (older) <select id="ver-a"></select></label>
+      <label>Version B (newer) <select id="ver-b"></select></label>
+      <label>File <select id="ver-file"></select></label>
+      <button type="button" onclick="runCompare()">Compare</button>
+      <div id="compare-meta" style="font-size:.75rem;color:#94a3b8;margin:.5rem 0"></div>
+      <div class="diff"><pre id="diff-left"></pre><pre id="diff-right"></pre></div>
+    </div>
+  </div>
+</div>
+<script>
+let versions=[];
+document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.tab+'-panel').classList.add('active');
+});
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function diffLines(a,b){
+  const al=a.split('\n'),bl=b.split('\n'),rows=[],n=Math.max(al.length,bl.length);
+  for(let i=0;i<n;i++){
+    const l=al[i],r=bl[i];
+    if(l===r) rows.push({c:'',l,r});
+    else if(l===undefined) rows.push({c:'add',l:'',r});
+    else if(r===undefined) rows.push({c:'del',l,r:''});
+    else rows.push({c:'diff',l,r});
+  }
+  return rows;
+}
+function renderDiff(rows,side){
+  return rows.map(x=>{
+    const t=side==='l'?x.l:x.r;
+    const cls=x.c?' dl-'+x.c:'';
+    return '<div class="'+cls.trim()+'">'+esc(t)+'</div>';
+  }).join('');
+}
+async function runCompare(){
+  const id=document.getElementById('threads').value;
+  const a=document.getElementById('ver-a').value,b=document.getElementById('ver-b').value,f=document.getElementById('ver-file').value;
+  if(!a||!b||!f||a===b) return;
+  const d=await fetch('/threads/'+id+'/versions/compare?'+new URLSearchParams({a,b,file:f})).then(r=>r.json());
+  document.getElementById('compare-meta').textContent=f+' | '+a+' → '+b;
+  const rows=diffLines(d.left.content,d.right.content);
+  document.getElementById('diff-left').innerHTML=renderDiff(rows,'l');
+  document.getElementById('diff-right').innerHTML=renderDiff(rows,'r');
+}
+function fillVerSelects(){
+  const a=document.getElementById('ver-a'),b=document.getElementById('ver-b');
+  [a,b].forEach(s=>s.innerHTML='');
+  versions.forEach(v=>{[a,b].forEach(s=>{const o=document.createElement('option');o.value=v.id;o.textContent=v.id;s.appendChild(o);});});
+  if(versions.length){a.value=versions[Math.max(0,versions.length-2)].id;b.value=versions[versions.length-1].id;}
+  updateFiles();
+}
+function updateFiles(){
+  const va=versions.find(v=>v.id===document.getElementById('ver-a').value);
+  const vb=versions.find(v=>v.id===document.getElementById('ver-b').value);
+  const f=document.getElementById('ver-file');f.innerHTML='';
+  if(!va||!vb) return;
+  va.files.filter(x=>vb.files.includes(x)).forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;f.appendChild(o);});
+  if(f.options.length) runCompare();
+}
+document.getElementById('ver-a').onchange=updateFiles;
+document.getElementById('ver-b').onchange=updateFiles;
+document.getElementById('ver-file').onchange=runCompare;
+async function loadAll(){
+  const threads=(await fetch('/threads').then(r=>r.json())).filter(t=>!t.startsWith('._'));
+  const sel=document.getElementById('threads');
+  if(!sel.options.length) threads.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t.slice(0,16)+'…';sel.appendChild(o);});
+  const id=sel.value||threads[0];if(!id) return;
+  const g=await fetch('/threads/'+id+'/graph').then(r=>r.json());
+  document.getElementById('summary').innerHTML=Object.entries(g.summary||{}).filter(([,v])=>v>0).map(([k,v])=>'<span>'+k+': <b>'+v+'</b></span> ').join('');
+  document.getElementById('graph').innerHTML=(g.nodes||[]).map(n=>'<div class="node"><b>'+(n.node_type||'')+'</b>: '+esc(n.label||n.id)+'</div>').join('');
+  document.getElementById('prompt').textContent=(await fetch('/threads/'+id+'/enhancement-prompt').then(r=>r.json())).prompt||'';
+  versions=(await fetch('/threads/'+id+'/versions').then(r=>r.json())).versions||[];
+  document.getElementById('ver-list').innerHTML=versions.slice().reverse().map(v=>'<div class="version-item"><b>'+v.id+'</b><br>'+v.files.length+' file(s)</div>').join('');
+  fillVerSelects();
+}
+loadAll();setInterval(loadAll,5000);
+</script>
+</body>
+</html>
